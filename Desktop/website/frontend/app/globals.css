@@ -1,0 +1,280 @@
+:root {
+  --bg: #f6f1e8;        /* creamy */
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: rgba(0, 0, 0, 0.6);
+
+  --accent: #6b1f2b;    /* merlot */
+  --gold: #c6a15b;
+  --beige: #e7dccb;
+}
+
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* PAGE WRAPPER */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+/* =========================
+   GRID (FIXED + STABLE)
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   CARDS (CLEAN LUXURY FEEL)
+========================= */
+.card {
+  background: var(--card);
+  border-radius: 24px; /* FIX: consistent softness */
+  overflow: hidden;
+
+  border: 1px solid rgba(198, 161, 91, 0.18);
+  box-shadow: 0 10px 30px rgba(107, 31, 43, 0.08);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(107, 31, 43, 0.12);
+}
+
+/* =========================
+   IMAGE
+========================= */
+.imageWrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f3eee6;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1, h2 {
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* =========================
+   RESERVE PAGE
+========================= */
+.reservePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* FIX: softer luxury card */
+.reserveCard {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--text);
+
+  border-radius: 28px;
+  padding: 28px;
+
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.18);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.reserveCard:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+.progressBar {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.progressStep {
+  flex: 1;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  transition: 0.35s ease;
+}
+
+.activeStep {
+  background: var(--accent);
+}
+
+/* =========================
+   ORDER TOGGLE
+========================= */
+.orderToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.toggleBtn {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #f5f2ed;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.toggleBtn:hover {
+  transform: translateY(-2px);
+}
+
+.toggleBtn span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.toggleBtn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* =========================
+   STEPS ANIMATION
+========================= */
+.step {
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.fadeIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fadeOut {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* =========================
+   STOCK HINTS
+========================= */
+.stockHint {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.danger {
+  color: var(--accent);
+}
+
+.warning {
+  color: var(--gold);
+}
+
+.ok {
+  color: #2e7d32;
+}
+
+/* =========================
+   NAV
+========================= */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.confirmBtn {
+  background: var(--accent);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.confirmBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(107, 31, 43, 0.2);
+}
+
+/* =========================
+   SUMMARY
+========================= */
+.summary {
+  margin: 12px 0;
+  opacity: 0.75;
+}
+
+.sliderMask {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+button,
+input,
+textarea,
+.card,
+.toggleBtn,
+.confirmBtn {
+  border-radius: 0 !important;
+}

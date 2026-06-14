@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Crochet Shop 🧶</title>
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf6f0;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8b5e3c;
+            margin-bottom: 40px;
+        }
+
+	.products-container {
+    	   display: grid;
+           grid-template-columns: repeat(auto-fill, minmax(280px, 280px));
+           justify-content: center;
+           gap: 30px;
+           padding: 20px;
+        }
+
+	.product-card {
+           background-color: white;
+           border-radius: 20px;
+           overflow: hidden;
+           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+           transition: transform 0.3s ease;
+	}
+
+	.product-card img {
+    	  width: 100%;
+          aspect-ratio: 1 / 1;
+          object-fit: cover;
+   	  display: block;
+	}
+
+	.product-card:hover {
+          transform: translateY(-8px);
+	}
+
+       .product-info {
+    	 padding: 20px;
+	}
+
+	.product-info h2 {
+    	  margin-top: 0;
+    	  color: #5c4033;
+	}
+
+	.product-info p {
+    	  color: #666;
+	}
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b56576;
+        }
+
+        .buy-button {
+            display: inline-block;
+            margin-top: 15px;
+            background-color: #b56576;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .buy-button:hover {
+            background-color: #944e61;
+        }
+
+        .empty-message {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #777;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🧶 My Crochet Shop 🧶</h1>
+
+    <div class="products-container">
+
+        {% for product in products %}
+            <div class="product-card" data-aos="fade-up">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% endif %}
+
+                <div class="product-info">
+
+		<a href="{% url 'product_detail' product.pk %}" class="details-btn">
+    			View Details
+		</a>
+                    <p>{{ product.description }}</p>
+
+                    <p class="price">{{ product.price }} DT</p>
+
+                    <a href="#" class="buy-button">
+                        View Product
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">
+                No products available yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- AOS Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+
+</body>
+</html>
